@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ST Nuralisa — AI Command Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =============================
+   MINIMALIST MODERN — PREMIUM
+   Visual redesign only
+============================= */
+
+:root{
+  --bg:#0B0F19;
+  --card:#111726;
+  --line:#1C2333;
+  --text:#E6EBF5;
+  --muted:#9AA4B2;
+  --accent:#5B8CFF;
+  --accent2:#7CF7D4;
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, #16203a, #0B0F19 60%);
+  color:var(--text);
+}
+
+/* ================= TYPO ================= */
+
+h1,h2,h3,h4{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  letter-spacing:.3px;
+  margin:0 0 12px;
+}
+
+p{color:#C9D2E3; line-height:1.6}
+
+/* ================= CONTAINER ================= */
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:64px 24px;
+}
+
+/* ================= GRID ================= */
+
+.grid{display:grid;gap:28px}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+
+/* ================= CARD ================= */
+
+.neu-card,
+.neu-extrude{
+  padding:32px;
+  background:linear-gradient(180deg,#141C2E,#0F1524);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 12px 30px rgba(0,0,0,.4);
+  transition:.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+.neu-card::after,
+.neu-extrude::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(91,140,255,.08),transparent);
+  opacity:0;
+  transition:.4s;
+}
+
+.neu-card:hover::after,
+.neu-extrude:hover::after{opacity:1}
+
+.neu-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 44px rgba(0,0,0,.55);
+}
+
+/* ================= BUTTON ================= */
+
+.neu-btn{
+  border:none;
+  border-radius:14px;
+  padding:14px 22px;
+  font-weight:700;
+  cursor:pointer;
+  background:#18233a;
+  color:var(--text);
+  border:1px solid var(--line);
+  transition:.25s;
+}
+
+.neu-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.45);
+}
+
+.neu-btn.primary{
+  background:linear-gradient(135deg,var(--accent),#7AA2FF);
+  color:white;
+  border:none;
+}
+
+/* ================= BADGE ================= */
+
+.badge{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:13px;
+  margin:6px 6px 0 0;
+  background:#151D2F;
+  border:1px solid var(--line);
+  color:#C7D2E5;
+  transition:.25s;
+}
+
+.badge:hover{
+  background:var(--accent);
+  color:white;
+  transform:translateY(-2px);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:48px;
+  align-items:center;
+}
+
+/* ================= PROFILE SLOT ================= */
+
+.profile-slot{
+  height:320px;
+  border-radius:var(--radius);
+  padding:12px;
+  background:#0F1524;
+  border:1px solid var(--line);
+}
+
+.profile-slot img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+  font-size:30px;
+  margin-bottom:28px;
+  position:relative;
+}
+
+.section-title::after{
+  content:"";
+  display:block;
+  width:80px;
+  height:4px;
+  margin-top:10px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:4px;
+}
+
+/* ================= AI STATS ================= */
+
+.ai-stat{
+  text-align:center;
+  padding:32px 20px;
+  border-radius:var(--radius);
+  background:#121A2C;
+  border:1px solid var(--line);
+}
+
+.ai-value{
+  font-size:40px;
+  font-weight:800;
+  background:linear-gradient(90deg,var(--accent),#9DB6FF);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.ai-label{
+  font-size:13px;
+  color:var(--muted);
+  letter-spacing:1.4px;
+}
+
+/* ================= COMMAND HEADER ================= */
+
+.command-header{
+  margin-bottom:20px;
+  padding:28px 32px;
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,#141C2E,#0F1524);
+  border:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.status-led{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--accent2);
+  box-shadow:0 0 16px var(--accent2);
+  animation:pulse 1.6s infinite;
+}
+
+@keyframes pulse{
+  0%{opacity:.4}
+  50%{opacity:1}
+  100%{opacity:.4}
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+  text-align:center;
+  padding:60px 20px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  background:#0A0F1B;
+}
+
+/* ================= MOTION ================= */
+
+.neu-card,
+.ai-stat,
+.profile-slot{
+  animation:fadeUp .7s ease both;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="neu-extrude command-header">
+    <div>
+      <h2>AI COMMAND PROFILE</h2>
+      <div style="font-size:13px;color:var(--muted);">System Identity Panel</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="status-led"></div>
+      <b>ONLINE</b>
+    </div>
+  </div>
+</div>
+
+<section class="container hero">
+  <div class="neu-card">
+    <h1>ST NURALISA</h1>
+    <h3 style="color:var(--accent); margin-bottom:16px;">
+      ARTIFICIAL INTELLIGENCE (AI)
+    </h3>
+
+    <p>
+      Mahasiswa Informatika fokus pada pengembangan aplikasi web,
+      visualisasi grafika komputer, dan Artificial Intelligence.
+      Berpengalaman dalam web development, data processing,
+      Processing graphics, dan Python.
+    </p>
+
+    <button class="neu-btn primary" id="activateBtn">
+      Activate AI Profile
+    </button>
+  </div>
+
+  <div class="profile-slot">
+    <img src="hhh.jpeg">
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">AI Capability Stats</h2>
+  <div class="grid grid-4">
+
+    <div class="ai-stat">
+      <div class="ai-value" data-target="92">0</div>
+      <div class="ai-label">WEB DEV</div>
+    </div>
+
+    <div class="ai-stat">
+      <div class="ai-value" data-target="88">0</div>
+      <div class="ai-label">AI / ML</div>
+    </div>
+
+    <div class="ai-stat">
+      <div class="ai-value" data-target="85">0</div>
+      <div class="ai-label">DATA PROCESS</div>
+    </div>
+
+    <div class="ai-stat">
+      <div class="ai-value" data-target="90">0</div>
+      <div class="ai-label">GRAPHICS 2D</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">Skills</h2>
+  <div class="neu-card">
+    <span class="badge">HTML</span>
+    <span class="badge">CSS</span>
+    <span class="badge">JavaScript</span>
+    <span class="badge">PHP & MySQL</span>
+    <span class="badge">Python</span>
+    <span class="badge">Processing 2D</span>
+    <span class="badge">Machine Learning</span>
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">Proyek</h2>
+  <div class="grid grid-3">
+
+    <div class="neu-card">
+      <h3>Sistem Informasi Rumah Sakit</h3>
+      <p>Web PHP + MySQL untuk manajemen data dan layanan medis.</p>
+    </div>
+
+    <div class="neu-card">
+      <h3>Visualisasi Ruangan 2D</h3>
+      <p>Grafika Processing dengan perspektif, cahaya, dan animasi.</p>
+    </div>
+
+    <div class="neu-card">
+      <h3>ANN & ML Dasar</h3>
+      <p>Implementasi ANN dan perhitungan machine learning dasar.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="container">
+  <h2 class="section-title">Pengalaman</h2>
+  <div class="grid grid-3">
+
+    <div class="neu-card">
+      <h3>Barista</h3>
+      <p>Menyiapkan minuman dan menjaga kualitas layanan pelanggan.</p>
+    </div>
+
+    <div class="neu-card">
+      <h3>Kasir</h3>
+      <p>Mengelola transaksi dan pencatatan kas harian.</p>
+    </div>
+
+    <div class="neu-card">
+      <h3>Network Marketing</h3>
+      <p>Pengembangan jaringan bisnis dan komunikasi produk.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="footer">
+  © AI Command Profile — ST Nuralisa
+</div>
+
+<script>
+
+const counters = document.querySelectorAll('.ai-value');
+
+counters.forEach(counter => {
+  const target = +counter.dataset.target;
+  let count = 0;
+  const step = target / 60;
+
+  const update = () => {
+    count += step;
+    if (count < target) {
+      counter.innerText = Math.floor(count);
+      requestAnimationFrame(update);
+    } else {
+      counter.innerText = target;
+    }
+  };
+
+  update();
+});
+
+document.getElementById('activateBtn').onclick = () => {
+  alert('AI Profile System Activated');
+};
+
+</script>
+
+</body>
+</html>
